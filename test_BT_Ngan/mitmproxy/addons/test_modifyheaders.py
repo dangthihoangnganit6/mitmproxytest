@@ -71,7 +71,7 @@ def test_configure_invalid_option_raises():
     mh = modifyheaders.ModifyHeaders()
     with taddons.context(mh) as tctx:
         with pytest.raises(exceptions.OptionsError):
-            tctx.configure(mh, modify_headers=["invalid_syntax_separator"])
+            tctx.configure(mh, modify_headers=["/"])
 
 
 # MH-CFT-10: requestheaders - skip if flow.response is not None
@@ -191,3 +191,10 @@ def test_run_multiple_matching_rules():
         f = tflow.tflow(resp=True)
         mh.responseheaders(f)
         assert f.response.headers.get_all("Set-Cookie") == ["cookie1", "cookie2"]
+
+
+# MH-CFT-20: configure - unrelated options update bypasses parsing
+def test_configure_unrelated_options_branch():
+    mh = modifyheaders.ModifyHeaders()
+    mh.configure({"some_other_option"})
+    assert mh.replacements == []

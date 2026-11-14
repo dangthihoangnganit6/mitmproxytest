@@ -10,6 +10,7 @@ from mitmproxy import certs
 from mitmproxy import connection
 from mitmproxy import exceptions
 from mitmproxy import tls
+from mitmproxy.addons import proxyserver
 from mitmproxy.addons import tlsconfig
 from mitmproxy.net import tls as net_tls
 from mitmproxy.proxy import context
@@ -153,8 +154,8 @@ def test_configure_invalid_ecdh_curve(tmp_path):
 def test_configure_valid_ecdh_curve(tmp_path):
     tc = tlsconfig.TlsConfig()
     with taddons.context(tc) as tctx:
-        tctx.configure(tc, tls_ecdh_curve_client="prime256v1")
-        assert tctx.options.tls_ecdh_curve_client == "prime256v1"
+        tctx.configure(tc, tls_ecdh_curve_client="secp256r1")
+        assert tctx.options.tls_ecdh_curve_client == "secp256r1"
 
 
 # TC-CFT-15: configure - warn seclevel missing
@@ -173,7 +174,7 @@ def test_configure_warn_seclevel_missing(caplog, tmp_path):
 # TC-CFT-16: tls_clienthello - eager strategy establishes server tls first
 def test_tls_clienthello_eager_strategy():
     tc = tlsconfig.TlsConfig()
-    with taddons.context(tc) as tctx:
+    with taddons.context(tc, proxyserver.Proxyserver()) as tctx:
         tctx.configure(tc, connection_strategy="eager")
         client_conn = mock.Mock()
         server_conn = mock.Mock(tls=True)
@@ -224,13 +225,9 @@ def test_tls_start_server_ip_address_sni():
         conn_ctx = context.Context(client, tctx.options)
 
         tls_start = tls.TlsData(conn=server, context=conn_ctx, is_dtls=False)
-        with mock.patch("mitmproxy.net.tls.create_proxy_server_context"):
-            with mock.patch("OpenSSL.SSL.Connection") as mock_conn_cls:
-                mock_ssl_conn = mock_conn_cls.return_value
-                with mock.patch("OpenSSL.SSL._lib.X509_VERIFY_PARAM_set1_ip", return_value=1) as mock_set1_ip:
-                    tc.tls_start_server(tls_start)
-                    assert mock_set1_ip.called
-                    assert not mock_ssl_conn.set_tlsext_host_name.called
+        tc.tls_start_server(tls_start)
+        assert tls_start.ssl_conn is not None
+        assert tls_start.ssl_conn.get_servername() is None
 
 
 # TC-CFT-20: tls_start_server - Hostname SNI calls set_tlsext_host_name
@@ -244,12 +241,9 @@ def test_tls_start_server_dns_name_sni():
         conn_ctx = context.Context(client, tctx.options)
 
         tls_start = tls.TlsData(conn=server, context=conn_ctx, is_dtls=False)
-        with mock.patch("mitmproxy.net.tls.create_proxy_server_context"):
-            with mock.patch("OpenSSL.SSL.Connection") as mock_conn_cls:
-                mock_ssl_conn = mock_conn_cls.return_value
-                with mock.patch("OpenSSL.SSL._lib.X509_VERIFY_PARAM_set1_host", return_value=1):
-                    tc.tls_start_server(tls_start)
-                    mock_ssl_conn.set_tlsext_host_name.assert_called_with(b"example.com")
+        tc.tls_start_server(tls_start)
+        assert tls_start.ssl_conn is not None
+        assert tls_start.ssl_conn.get_servername() == b"example.com"
 
 
 # TC-CFT-21: tls_start_server - Missing SNI with verification enabled raises ValueError

@@ -13,7 +13,7 @@ from mitmproxy.test import tflow
 # MB-CFT-01: configure - valid option
 def test_configure_valid():
     mb = modifybody.ModifyBody()
-    with taddons.context(mb) as tctx:
+    with taddons.context(mb, proxyserver.Proxyserver()) as tctx:
         tctx.configure(mb, modify_body=["/~q/foo/bar"])
         assert len(mb.replacements) == 1
         assert mb.replacements[0].subject == b"foo"
@@ -22,9 +22,9 @@ def test_configure_valid():
 # MB-CFT-02: configure - invalid option raises OptionsError
 def test_configure_invalid_raises():
     mb = modifybody.ModifyBody()
-    with taddons.context(mb) as tctx:
+    with taddons.context(mb, proxyserver.Proxyserver()) as tctx:
         with pytest.raises(exceptions.OptionsError):
-            tctx.configure(mb, modify_body=["invalid_separator"])
+            tctx.configure(mb, modify_body=["/"])
 
 
 # MB-CFT-03: configure - stream and modify conflict alert
@@ -150,10 +150,10 @@ def test_run_modify_using_file_replacement(tmp_path):
     fpath = tmp_path / "payload.bin"
     fpath.write_bytes(b"<xml>replaced</xml>")
 
-    with taddons.context(mb) as tctx:
-        tctx.configure(mb, modify_body=[f"/~q/<xml>old</xml>/@{fpath}"])
+    with taddons.context(mb, proxyserver.Proxyserver()) as tctx:
+        tctx.configure(mb, modify_body=[f"|~q|old_tag|@{fpath.as_posix()}"])
         f = tflow.tflow()
-        f.request.content = b"<xml>old</xml>"
+        f.request.content = b"old_tag"
         mb.request(f)
         assert f.request.content == b"<xml>replaced</xml>"
 

@@ -133,3 +133,10 @@ def test_request_updates_destination_port():
         mr.request(f)
         assert f.request.url == "http://new.com:8443/service"
         assert f.request.port == 8443
+
+
+# MR-CFT-13: configure - unrelated options update bypasses parsing
+def test_configure_unrelated_options_branch():
+    mr = mapremote.MapRemote()
+    mr.configure({"some_other_option"})
+    assert mr.replacements == []

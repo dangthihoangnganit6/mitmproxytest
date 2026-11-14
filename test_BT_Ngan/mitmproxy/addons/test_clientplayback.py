@@ -35,6 +35,7 @@ def test_check_inflight_flow():
 def test_check_intercepted_flow():
     cp = clientplayback.ClientPlayback()
     f = tflow.tflow(resp=True)
+    f.live = False
     f.intercepted = True
     assert cp.check(f) == "Can't replay intercepted flow."
 
@@ -52,6 +53,7 @@ def test_check_non_http_flow():
 def test_check_missing_request():
     cp = clientplayback.ClientPlayback()
     f = tflow.tflow(resp=True)
+    f.live = False
     f.request = None  # type: ignore
     assert cp.check(f) == "Can't replay flow with missing request."
 
@@ -60,6 +62,7 @@ def test_check_missing_request():
 def test_check_missing_raw_content():
     cp = clientplayback.ClientPlayback()
     f = tflow.tflow(resp=True)
+    f.live = False
     f.request.raw_content = None  # type: ignore
     assert cp.check(f) == "Can't replay flow with missing content."
 
@@ -68,6 +71,7 @@ def test_check_missing_raw_content():
 def test_check_websocket_flow():
     cp = clientplayback.ClientPlayback()
     f = tflow.tflow(resp=True)
+    f.live = False
     f.websocket = mock.Mock()
     assert cp.check(f) == "Can't replay WebSocket flows."
 
@@ -76,6 +80,7 @@ def test_check_websocket_flow():
 def test_check_valid_flow():
     cp = clientplayback.ClientPlayback()
     f = tflow.tflow(resp=True)
+    f.live = False
     assert cp.check(f) is None
 
 
@@ -111,6 +116,7 @@ def test_start_replay_valid_flow_enqueued():
     with taddons.context(cp) as tctx:
         tctx.configure(cp)
         f = tflow.tflow(resp=True)
+        f.live = False
         cp.start_replay([f])
         assert cp.queue.qsize() == 1
         queued_flow = cp.queue.get_nowait()
@@ -125,7 +131,9 @@ def test_stop_replay_clears_queue():
     with taddons.context(cp) as tctx:
         tctx.configure(cp)
         f1 = tflow.tflow(resp=True)
+        f1.live = False
         f2 = tflow.tflow(resp=True)
+        f2.live = False
         cp.start_replay([f1, f2])
         assert cp.queue.qsize() == 2
 
@@ -192,37 +200,38 @@ def test_replay_handler_upstream_mode():
 def test_mock_server_start_with_content():
     f = tflow.tflow(resp=True)
     f.request.content = b"sample_payload"
-    opts = Options()
-    context = mock.Mock()
-    context.client = f.client_conn
+    from mitmproxy.proxy.context import Context
+    context = Context(f.client_conn, Options())
     mock_server = clientplayback.MockServer(f, context)
 
     generated_commands = list(mock_server._handle_event(events.Start()))
     assert len(generated_commands) == 3
-    assert isinstance(generated_commands[0].message, layers.http.RequestHeaders)
-    assert isinstance(generated_commands[1].message, layers.http.RequestData)
-    assert isinstance(generated_commands[2].message, layers.http.RequestEndOfMessage)
+    assert isinstance(generated_commands[0].event, layers.http.RequestHeaders)
+    assert isinstance(generated_commands[1].event, layers.http.RequestData)
+    assert isinstance(generated_commands[2].event, layers.http.RequestEndOfMessage)
 
 
 # CP-CFT-20: playback - exception inside loop is caught safely
 @pytest.mark.asyncio
 async def test_playback_exception_handling(caplog):
     cp = clientplayback.ClientPlayback()
-    opts = Options(client_replay_concurrency=1)
-    cp.options = opts
+    with taddons.context(cp) as tctx:
+        tctx.configure(cp, client_replay_concurrency=1)
+        cp.options = tctx.options
 
-    f = tflow.tflow(resp=True)
-    await cp.queue.put(f)
+        f = tflow.tflow(resp=True)
+        f.live = False
+        await cp.queue.put(f)
 
-    with mock.patch("mitmproxy.addons.clientplayback.ReplayHandler") as mock_rh:
-        mock_rh.side_effect = RuntimeError("Crash ReplayHandler!")
-        task = asyncio.create_task(cp.playback())
-        await cp.queue.join()  # waits for task_done()
-        task.cancel()
-        try:
-            await task
-        except asyncio.CancelledError:
-            pass
+        with mock.patch("mitmproxy.addons.clientplayback.ReplayHandler") as mock_rh:
+            mock_rh.side_effect = RuntimeError("Crash ReplayHandler!")
+            task = asyncio.create_task(cp.playback())
+            await cp.queue.join()  # waits for task_done()
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
 
-        assert "Client replay has crashed!" in caplog.text
-        assert cp.inflight is None
+            assert "Client replay has crashed!" in caplog.text
+            assert cp.inflight is None

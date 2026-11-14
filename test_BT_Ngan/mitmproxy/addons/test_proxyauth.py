@@ -122,6 +122,19 @@ def test_requestheaders_is_replay():
     assert f.response is None
 
 
+# PA-CFT-11b: requestheaders - non-replay flow triggers authenticate_http
+def test_requestheaders_not_replay_calls_authenticate_http():
+    pa = proxyauth.ProxyAuth()
+    pa.validator = mock.Mock(return_value=False)
+    f = tflow.tflow()
+    f.is_replay = None
+    f.client_conn.proxy_mode = ProxyMode.parse("regular")
+
+    pa.requestheaders(f)
+    assert f.response is not None
+    assert f.response.status_code == status_codes.PROXY_AUTH_REQUIRED
+
+
 # PA-CFT-12: authenticate_http - proxy mode (407 Proxy Authentication Required)
 def test_authenticate_http_proxy_missing_header():
     pa = proxyauth.ProxyAuth()
@@ -198,6 +211,15 @@ def test_htpasswd_file_not_found():
         proxyauth.Htpasswd("@/this/file/does/not/exist")
 
 
+# PA-CFT-19b: Htpasswd.__call__ - checks password
+def test_htpasswd_call(tmp_path):
+    ht = tmp_path / "passwd"
+    ht.write_text("testuser:{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=\n")
+    v = proxyauth.Htpasswd(f"@{ht}")
+    assert v("testuser", "password") is True
+    assert v("testuser", "wrong_password") is False
+
+
 # PA-CFT-20: Ldap.parse_spec - with and without explicit port
 def test_ldap_parse_spec_with_and_without_port():
     use_ssl, url, port, user, pwd, dn, key = proxyauth.Ldap.parse_spec(
@@ -227,6 +249,8 @@ def test_ldap_parse_spec_custom_filter_key():
 def test_ldap_parse_spec_security_scheme():
     with pytest.raises(exceptions.OptionsError):
         proxyauth.Ldap.parse_spec("http:server:admin:pass:dc=org")
+    with pytest.raises(exceptions.OptionsError):
+        proxyauth.Ldap.parse_spec("ldap:server:admin:pass:dc=org?wrong_filter_key=val")
 
 
 # PA-CFT-23: Ldap.__call__ - empty username or password returns False

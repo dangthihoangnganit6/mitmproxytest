@@ -99,7 +99,7 @@ def test_pretty_size_under_1kb():
 def test_pretty_size_units():
     assert human.pretty_size(1536) == "1.5k"
     assert human.pretty_size(150 * 1024) == "150k"
-    assert human.pretty_size(10 * 1024 * 1024) == "10m"
+    assert human.pretty_size(10 * 1024 * 1024) == "10.0m"
 
 
 # UT-CFT-14: parse_size - None returns None

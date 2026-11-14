@@ -168,8 +168,9 @@ def test_dns_prettify_and_reencode_tcp_vs_udp():
         truncation=False,
         recursion_desired=True,
         recursion_available=False,
+        reserved=0,
         response_code=dns.response_codes.NOERROR,
-        questions=[dns.DNSQuestion("example.com", dns.types.A, dns.classes.IN)],
+        questions=[dns.Question("example.com", dns.types.A, dns.classes.IN)],
         answers=[],
         authorities=[],
         additionals=[],
@@ -184,3 +185,10 @@ def test_dns_prettify_and_reencode_tcp_vs_udp():
 
     reencoded_tcp = dns_view.reencode(out_tcp, meta_tcp)
     assert len(reencoded_tcp) == len(packed_tcp)
+
+    # For UDP, no prefix
+    meta_udp = Metadata()
+    out_udp = dns_view.prettify(packed_udp, meta_udp)
+    assert "example.com" in out_udp
+    reencoded_udp = dns_view.reencode(out_udp, meta_udp)
+    assert len(reencoded_udp) == len(packed_udp)

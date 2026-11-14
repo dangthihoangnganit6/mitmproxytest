@@ -13,20 +13,20 @@ from mitmproxy.test import tflow
 # ML-CFT-01: parse_map_local_spec - invalid regex
 def test_parse_spec_invalid_regex(tmp_path):
     with pytest.raises(ValueError, match="Invalid regular expression"):
-        maplocal.parse_map_local_spec(f":[/invalid_regex:{tmp_path}")
+        maplocal.parse_map_local_spec(f"|[/invalid_regex|{tmp_path.as_posix()}")
 
 
 # ML-CFT-02: parse_map_local_spec - file not found
 def test_parse_spec_file_not_found(tmp_path):
     with pytest.raises(ValueError, match="Invalid file path"):
-        maplocal.parse_map_local_spec(f":example.com:{tmp_path / 'nonexistent'}")
+        maplocal.parse_map_local_spec(f"|example.com|{(tmp_path / 'nonexistent').as_posix()}")
 
 
 # ML-CFT-03: parse_map_local_spec - valid spec
 def test_parse_spec_valid(tmp_path):
     valid_dir = tmp_path / "valid_dir"
     valid_dir.mkdir()
-    spec = maplocal.parse_map_local_spec(f":example.com/api:{valid_dir}")
+    spec = maplocal.parse_map_local_spec(f"|example.com/api|{valid_dir.as_posix()}")
     assert spec.regex == "example.com/api"
     assert spec.local_path == valid_dir.resolve()
 
@@ -82,7 +82,7 @@ def test_file_candidates_traversal_returns_empty(tmp_path):
 def test_configure_valid_option(tmp_path):
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com:{tmp_path}"])
+        tctx.configure(ml, map_local=[f"|example.com|{tmp_path.as_posix()}"])
         assert len(ml.replacements) == 1
 
 
@@ -98,7 +98,7 @@ def test_configure_invalid_option_raises():
 def test_request_skip_if_has_response(tmp_path):
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com:{tmp_path}"])
+        tctx.configure(ml, map_local=[f"|example.com|{tmp_path.as_posix()}"])
         f = tflow.tflow(resp=True)
         f.request.url = "http://example.com/index.html"
         ml.request(f)
@@ -109,7 +109,7 @@ def test_request_skip_if_has_response(tmp_path):
 def test_request_skip_if_error(tmp_path):
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com:{tmp_path}"])
+        tctx.configure(ml, map_local=[f"|example.com|{tmp_path.as_posix()}"])
         f = tflow.tflow(err=True)
         f.request.url = "http://example.com/index.html"
         ml.request(f)
@@ -120,7 +120,7 @@ def test_request_skip_if_error(tmp_path):
 def test_request_skip_if_not_live(tmp_path):
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com:{tmp_path}"])
+        tctx.configure(ml, map_local=[f"|example.com|{tmp_path.as_posix()}"])
         f = tflow.tflow()
         f.live = False
         f.request.url = "http://example.com/index.html"
@@ -135,7 +135,7 @@ def test_request_match_single_file(tmp_path):
 
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com/test:{file_target}"])
+        tctx.configure(ml, map_local=[f"|example.com/test|{file_target.as_posix()}"])
         f = tflow.tflow()
         f.request.url = "http://example.com/test"
         ml.request(f)
@@ -151,7 +151,7 @@ def test_request_match_directory_detect_mimetype(tmp_path):
 
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com/api:{tmp_path}"])
+        tctx.configure(ml, map_local=[f"|example.com/api|{tmp_path.as_posix()}"])
         f = tflow.tflow()
         f.request.url = "http://example.com/api/data.json"
         ml.request(f)
@@ -168,7 +168,7 @@ def test_request_read_file_oserror_warning(tmp_path, caplog):
 
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com/locked:{locked_file}"])
+        tctx.configure(ml, map_local=[f"|example.com/locked|{locked_file.as_posix()}"])
         f = tflow.tflow()
         f.request.url = "http://example.com/locked"
 
@@ -183,7 +183,7 @@ def test_request_read_file_oserror_warning(tmp_path, caplog):
 def test_request_candidates_not_found_returns_404(tmp_path):
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com/static:{tmp_path}"])
+        tctx.configure(ml, map_local=[f"|example.com/static|{tmp_path.as_posix()}"])
         f = tflow.tflow()
         f.request.url = "http://example.com/static/missing_resource.png"
         ml.request(f)
@@ -195,7 +195,7 @@ def test_request_candidates_not_found_returns_404(tmp_path):
 def test_request_no_spec_matched(tmp_path):
     ml = maplocal.MapLocal()
     with taddons.context(ml) as tctx:
-        tctx.configure(ml, map_local=[f":example.com/static:{tmp_path}"])
+        tctx.configure(ml, map_local=[f"|example.com/static|{tmp_path.as_posix()}"])
         f = tflow.tflow()
         f.request.url = "http://different.org/index.html"
         ml.request(f)

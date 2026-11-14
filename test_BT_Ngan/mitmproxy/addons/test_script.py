@@ -51,12 +51,17 @@ def test_script_init_file_not_found():
 
 
 # SC-CFT-05: Script.__init__ - reload == True starts watcher task
-def test_script_init_with_reload_watcher(tmp_path):
+@pytest.mark.asyncio
+async def test_script_init_with_reload_watcher(tmp_path):
     script_file = tmp_path / "addon.py"
     script_file.write_text("addons = []\n")
     sc = script.Script(str(script_file), reload=True)
     assert sc.reloadtask is not None
     sc.done()  # Cleanup task
+    try:
+        await sc.reloadtask
+    except asyncio.CancelledError:
+        pass
 
 
 # SC-CFT-06: Script.__init__ - reload == False loads immediately without watcher
@@ -70,13 +75,18 @@ def test_script_init_without_reload(tmp_path):
 
 
 # SC-CFT-07: Script.done - cancels watcher task
-def test_script_done_cancels_watcher(tmp_path):
+@pytest.mark.asyncio
+async def test_script_done_cancels_watcher(tmp_path):
     script_file = tmp_path / "addon.py"
     script_file.write_text("addons = []\n")
     sc = script.Script(str(script_file), reload=True)
     task = sc.reloadtask
     assert not task.cancelled()
     sc.done()
+    try:
+        await task
+    except asyncio.CancelledError:
+        pass
     assert task.cancelled()
 
 
@@ -120,9 +130,10 @@ def test_script_loadscript_invokes_running_hook_if_active(tmp_path):
 async def test_script_watcher_removes_deleted_script(tmp_path):
     script_file = tmp_path / "deleted.py"
     script_file.write_text("addons = []\n")
-    with taddons.context() as tctx:
-        tctx.configure(tctx.master.addons.get("scriptloader"), scripts=[str(script_file)])
-        sc = script.Script(str(script_file), reload=False)
+    sl = script.ScriptLoader()
+    with taddons.context(sl) as tctx:
+        tctx.configure(sl, scripts=[str(script_file)])
+        sc = sl.addons[0]
         script_file.unlink()  # Delete file on disk
 
         # Run one iteration of watcher
@@ -133,6 +144,13 @@ async def test_script_watcher_removes_deleted_script(tmp_path):
                 pass
 
         assert str(script_file) not in tctx.options.scripts
+        for a in sl.addons:
+            a.done()
+            if a.reloadtask:
+                try:
+                    await a.reloadtask
+                except asyncio.CancelledError:
+                    pass
 
 
 # SC-CFT-12: Script.watcher - reloads script on mtime increase
@@ -186,7 +204,8 @@ def test_script_loader_configure_duplicate_raises(tmp_path):
 
 
 # SC-CFT-16: ScriptLoader.configure - unloads removed script
-def test_script_loader_configure_unloads_removed(tmp_path):
+@pytest.mark.asyncio
+async def test_script_loader_configure_unloads_removed(tmp_path):
     f1 = tmp_path / "addon1.py"
     f1.write_text("addons = []\n")
     f2 = tmp_path / "addon2.py"
@@ -200,10 +219,18 @@ def test_script_loader_configure_unloads_removed(tmp_path):
         tctx.configure(sl, scripts=[str(f2)])
         assert len(sl.addons) == 1
         assert sl.addons[0].path == str(f2)
+        for a in sl.addons:
+            a.done()
+            if a.reloadtask:
+                try:
+                    await a.reloadtask
+                except asyncio.CancelledError:
+                    pass
 
 
 # SC-CFT-17: ScriptLoader.configure - reorders existing scripts without reinitializing
-def test_script_loader_configure_reorders_existing(tmp_path):
+@pytest.mark.asyncio
+async def test_script_loader_configure_reorders_existing(tmp_path):
     f1 = tmp_path / "addon1.py"
     f1.write_text("addons = []\n")
     f2 = tmp_path / "addon2.py"
@@ -219,6 +246,13 @@ def test_script_loader_configure_reorders_existing(tmp_path):
         tctx.configure(sl, scripts=[str(f2), str(f1)])
         assert sl.addons[0] is first_sc2
         assert sl.addons[1] is first_sc1
+        for a in sl.addons:
+            a.done()
+            if a.reloadtask:
+                try:
+                    await a.reloadtask
+                except asyncio.CancelledError:
+                    pass
 
 
 # SC-CFT-18: concurrent - forbidden hooks raise NotImplementedError
