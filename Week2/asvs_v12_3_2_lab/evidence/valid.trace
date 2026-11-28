@@ -1,0 +1,286 @@
+== Info:   Trying 172.30.0.10:8080...
+== Info: CONNECT tunnel: HTTP/1.1 negotiated
+== Info: allocate connect buffer
+== Info: Establish HTTP proxy tunnel to valid.test:443
+=> Send header, 112 bytes (0x70)
+0000: CONNECT valid.test:443 HTTP/1.1
+0021: Host: valid.test:443
+0037: User-Agent: curl/8.14.1
+0050: Proxy-Connection: Keep-Alive
+006e: 
+<= Recv header, 37 bytes (0x25)
+0000: HTTP/1.1 200 Connection established
+<= Recv header, 2 bytes (0x2)
+0000: 
+== Info: CONNECT phase completed
+== Info: CONNECT tunnel established, response 200
+== Info: ALPN: curl offers h2,http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 1565 bytes (0x61d)
+0000: .........E..I..8.T'..Y3Q.......Y.&.... q.........#..........j/k.
+0040: \..2....<.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./..................valid.test...............................
+00c0: ......h2.http/1.1.........1.....6.4.............................
+0100: ........................+........-.....3........d..9,,.ea..I}5..
+0140: u?(.'r......sG.....C4$Y.Q...I......+.?..D..CozWQw_K.W.Z.!t}4U.N6
+0180: 2....2....x..6hD.%k........S9[.\&.6.@V.}..\F...r..FJ..0.."R.D?z.
+01c0: ...%...._...v.rG*.Z.QC.lO.X.....}R..+.5.....L3T6.L......#.8..'..
+0200: ..^...g....W.N..Z........0p.b..8.;...&..g.....m...o.......T...5.
+0240: .....J......9.....8.S#w%)R.(e./.%.w\q.zeh....h..t.R.4eO..g..fk.6
+0280: 1[....-8>.)...6n..?...$.Ef.,h;f....`k.)..rc.jt*......._..1 .M.v.
+02c0: W;r..l.`.AVFD...Y=.3Ip1..{.C;..q.D.<.'.5{..{.7.m..s.wW..IEq.....
+0300: NFV......!O.NFd..ef..>.IR..]...H..k...V......t.l.0U.Ci%.7gA.^.Tl
+0340: ,y\`.d.v#d......h..<noP..)(>.xJ7P..w..h.......x........'.(.(....
+0380: vu4..\.u3q...>.Dc...p#y..\.P=..fD.....j.`..4.5@...w.X..0.....k.F
+03c0: .$....p.q#~3Oh...Q$....5.:eG;..D...........Hc...1..E..2.q.h..{.R
+0400: .........S@:..4.,H.u].d0..K..*.a..q(..J...H\G.Z&....*.i..fFa....
+0440: .$H...QB.rJ.%e...R.5B..s,..0!.....!{.......[...........Id..U....
+0480: ..X.=t....N.".e..vs7."..}....<D....h...%..".T\...#....>.0B{.....
+04c0: ..n...r...1S..z.+.%...(~. .s..*....r.yhj.^).Z.b!f..pr+.9.{....af
+0500: $i3Hw.yj..0|.j..`{K......T...IH.y.r.C.. Y.\..Q..Z.9.X.........].
+0540: ]Dg.....d^(YG............`d..[)3.....1X|2S..q"e.s.$\..9L.~%.p..*
+0580: ..|%!.:.......}=.g.....:.j.......c...e......h.,nX..?.8.+!.2I....
+05c0: .B...4Ya...1U....o..3..8..(....-....tsX...*.lB(.... ...o.!.Q.J;.
+0600: ?l-VD............."..........
+== Info:  CAfile: /state/mitmproxy-ca-cert.pem
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 1210 bytes (0x4ba)
+0000: ......d.y....0.v.&...=P.!.........M... q.........#..........j/k.
+0040: \..2.......n.+.....3.d...`..1..G..Y.\..:...l^P..*...L=.')...tR.H
+0080: ......$.........2s.!Bp..\@....B1.M...h...."..^..+.In.:k.....d.3%
+00c0: .(.......@... R....Q..~...{'....X._.....# .XV......d.q.*.l......
+0100: .\.@%>..^.A..Y}.dn...9.......5..GD%.v3.......{..fl......1*.A.n..
+0140: .t.U....V......i@...(...2..1.../...........B^E.*|..cOKO..{.....k
+0180: ..#..].......39..I........&....~W}....}X..\...[....t.T.<.S!bp..P
+01c0: ...M.U.....Rg.`..[V>.q~0...a.0r....i2.....7q..K.k...r...........
+0200: .[..W.I.(..7x.o'Ptj..?..E.%.!.j.".z....k......JIl!...*z..hm1.,..
+0240: .....b.B&.&.1.pWX.{...m...,8.....B.....!^.S2..S.....E..-...,5.K.
+0280: ..'6BB.........?M...d...l....>..0P..)!v. .t...}\..|....[..#.q..n
+02c0: ..P.DJ<k.....?p>......-'B.....9."\|..[..#...$.E1.Q[ .;...}.7...8
+0300: ...............>....N......:W~u.......:nl.x..$&-z.b.&..i\t.H4.F.
+0340: f.ehJ.F.O=.H.....a....`....V.@K..t.2.C.g.........q...c.h.Vo.....
+0380: ..$.a..4....... ..h.....C...Q= v$Zk...e.@..o{....L..(.A../OI#}..
+03c0: ..F.....Q........MF.\T...T.4...X......5.4./..1..|.0M..8.@-..IJ..
+0400: E...2qXj....Y..i.-0.^..g0......`..pq8'......`O.8Wfs....n...l.^..
+0440: ...5U..l.......8..h...SB...1..=.x..3...(!...<caan.j.'..w.~......
+0480: .....N.<..J.rX.w..}&..2u...Sq>.?.^......6........qu..!.-g;
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 6 bytes (0x6)
+0000: ......
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....<
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 811 bytes (0x32b)
+0000: ...'...#...0...0..........kX..UW....a..JyyD"..0...*.H........0(1
+0040: .0...U....mitmproxy1.0...U....mitmproxy0...261126122747Z..270613
+0080: 122747Z0.1.0...U....valid.test0.."0...*.H.............0.........
+00c0: ...\7..+>..n..ZR_4.w..4.......ZN..T.Y@q..O2.........!.?..;..!VM.
+0100: ...x.FR..%GC..,..b.2..Q.$....u....T.z..sn..L....S.rd].>..i;....J
+0140: .ck.j..X..f......pU=F....A..Yw.....v....rI.6....Z.....f-?..Y..GT
+0180: ..l....".J#.Zb...|;.......p.0...m..............R......M..BE.\.Y.
+01c0: .....O0M0...U.%..0...+.......0...U....0...valid.test0...U.#..0..
+0200: ._...{.7.+....%..g.Uh0...*.H...................$;.,....Hm..TjOE.
+0240: -.V.`{._.y..(.V....+.+.du...J..$..CS.)...:.+.T..Bn[.P....,q.3.o.
+0280: ...H........o...4.G.v.M.....$.VR.........,..50u..5....mF7.......
+02c0: @..X..2b....}4..=p.-._.G...aE.,..o^.T..f*.2..VC.~..J.....$p_.4..
+0300: y..5...X....^.w.h.....A9.8>..~..sz;...?....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........R|.y.ag..~..&..........Ct.5..6.kw5....R)Kb/.i......_q.zX
+0040: ...h.(.N.D.(.4B]...](...7.{G...`....i...s.=..............j.v.e..
+0080: ......S...`..o.".<..........s...8.Rm~.D9....Z^.s.3....tZflS^...%
+00c0: 4..r.._......_.n...F.....4..z...0...,....~...2M......C.YH......1
+0100: K..-7...
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0..F3.e......r.HX.h.q#w.Wt.Y..B.Q...e...aA|;.A.^[
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0+JJ.../...&;.]O."...4.xg...Nz.j..9B8..w.....B.o.
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+== Info: ALPN: server did not agree on a protocol. Uses default.
+== Info: Server certificate:
+== Info:  subject: CN=valid.test
+== Info:  start date: Nov 26 12:27:47 2026 GMT
+== Info:  expire date: Jun 13 12:27:47 2027 GMT
+== Info:  subjectAltName: host "valid.test" matched cert's "valid.test"
+== Info:  issuer: CN=mitmproxy; O=mitmproxy
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: Connected to 172.30.0.10 (172.30.0.10) port 8080
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....[
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 74 bytes (0x4a)
+0000: GET / HTTP/1.1
+0010: Host: valid.test
+0022: User-Agent: curl/8.14.1
+003b: Accept: */*
+0048: 
+== Info: Request completely sent off
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 233 bytes (0xe9)
+0000: ....... .U~.............l@8..C.G.....>..tR.E......<..R..,D.b....
+0040: J..r.:......\.+z}.....-l_~7c..t.VgF"Y......5.Kk.Lzl.......:...px
+0080: ^...'.0'......'...am...vk..d.:c....2..y.... ...#$.p.[..X......j.
+00c0: 3.8.{..SCR...P.........;..C........}..n..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 233 bytes (0xe9)
+0000: ....... .;..............l@8..C.G.....>...=(..M1c;.l.ii...B.JaO.<
+0040: C..b.e[...h.3.q..i.Q=,H....k..Lh.Q....k.UZ"..j.rslL.V...9n,.z..%
+0080: ..r.....Q....x...1%..;.d3eR.gh...].C}.';.....N./A.7....,..M.....
+00c0: S...`u......f..T....t...4../..`C0U"vF.6..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....=
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: HTTP 1.0, assume close after body
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.0 200 ok
+<= Recv header, 25 bytes (0x19)
+0000: Content-type: text/html
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 5349 bytes (0x14e5)
+0000: <HTML><BODY BGCOLOR="#ffffff">.<pre>..s_server -accept 443 -cert
+0040:  /certs/valid.crt -key /certs/valid.key -www .This TLS version f
+0080: orbids renegotiation..Ciphers supported in s_server binary.TLSv1
+00c0: .3    :TLS_AES_256_GCM_SHA384    TLSv1.3    :TLS_CHACHA20_POLY13
+0100: 05_SHA256 .TLSv1.3    :TLS_AES_128_GCM_SHA256    TLSv1.2    :ECD
+0140: HE-ECDSA-AES256-GCM-SHA384 .TLSv1.2    :ECDHE-RSA-AES256-GCM-SHA
+0180: 384 TLSv1.2    :DHE-RSA-AES256-GCM-SHA384 .TLSv1.2    :ECDHE-ECD
+01c0: SA-CHACHA20-POLY1305 TLSv1.2    :ECDHE-RSA-CHACHA20-POLY1305 .TL
+0200: Sv1.2    :DHE-RSA-CHACHA20-POLY1305 TLSv1.2    :ECDHE-ECDSA-AES1
+0240: 28-GCM-SHA256 .TLSv1.2    :ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2  
+0280:   :DHE-RSA-AES128-GCM-SHA256 .TLSv1.2    :ECDHE-ECDSA-AES256-SHA
+02c0: 384 TLSv1.2    :ECDHE-RSA-AES256-SHA384   .TLSv1.2    :DHE-RSA-A
+0300: ES256-SHA256     TLSv1.2    :ECDHE-ECDSA-AES128-SHA256 .TLSv1.2 
+0340:    :ECDHE-RSA-AES128-SHA256   TLSv1.2    :DHE-RSA-AES128-SHA256 
+0380:     .TLSv1.0    :ECDHE-ECDSA-AES256-SHA    TLSv1.0    :ECDHE-RSA
+03c0: -AES256-SHA      .SSLv3      :DHE-RSA-AES256-SHA        TLSv1.0 
+0400:    :ECDHE-ECDSA-AES128-SHA    .TLSv1.0    :ECDHE-RSA-AES128-SHA 
+0440:      SSLv3      :DHE-RSA-AES128-SHA        .TLSv1.2    :RSA-PSK-
+0480: AES256-GCM-SHA384 TLSv1.2    :DHE-PSK-AES256-GCM-SHA384 .TLSv1.2
+04c0:     :RSA-PSK-CHACHA20-POLY1305 TLSv1.2    :DHE-PSK-CHACHA20-POLY
+0500: 1305 .TLSv1.2    :ECDHE-PSK-CHACHA20-POLY1305 TLSv1.2    :AES256
+0540: -GCM-SHA384         .TLSv1.2    :PSK-AES256-GCM-SHA384     TLSv1
+0580: .2    :PSK-CHACHA20-POLY1305     .TLSv1.2    :RSA-PSK-AES128-GCM
+05c0: -SHA256 TLSv1.2    :DHE-PSK-AES128-GCM-SHA256 .TLSv1.2    :AES12
+0600: 8-GCM-SHA256         TLSv1.2    :PSK-AES128-GCM-SHA256     .TLSv
+0640: 1.2    :AES256-SHA256             TLSv1.2    :AES128-SHA256     
+0680:         .TLSv1.0    :ECDHE-PSK-AES256-CBC-SHA384 TLSv1.0    :ECD
+06c0: HE-PSK-AES256-CBC-SHA  .SSLv3      :SRP-RSA-AES-256-CBC-SHA   SS
+0700: Lv3      :SRP-AES-256-CBC-SHA       .TLSv1.0    :RSA-PSK-AES256-
+0740: CBC-SHA384 TLSv1.0    :DHE-PSK-AES256-CBC-SHA384 .SSLv3      :RS
+0780: A-PSK-AES256-CBC-SHA    SSLv3      :DHE-PSK-AES256-CBC-SHA    .S
+07c0: SLv3      :AES256-SHA                TLSv1.0    :PSK-AES256-CBC-
+0800: SHA384     .SSLv3      :PSK-AES256-CBC-SHA        TLSv1.0    :EC
+0840: DHE-PSK-AES128-CBC-SHA256 .TLSv1.0    :ECDHE-PSK-AES128-CBC-SHA 
+0880:  SSLv3      :SRP-RSA-AES-128-CBC-SHA   .SSLv3      :SRP-AES-128-
+08c0: CBC-SHA       TLSv1.0    :RSA-PSK-AES128-CBC-SHA256 .TLSv1.0    
+0900: :DHE-PSK-AES128-CBC-SHA256 SSLv3      :RSA-PSK-AES128-CBC-SHA   
+0940:  .SSLv3      :DHE-PSK-AES128-CBC-SHA    SSLv3      :AES128-SHA  
+0980:               .TLSv1.0    :PSK-AES128-CBC-SHA256     SSLv3      
+09c0: :PSK-AES128-CBC-SHA        .---.Ciphers common between both SSL 
+0a00: end points:.TLS_AES_256_GCM_SHA384     TLS_CHACHA20_POLY1305_SHA
+0a40: 256 TLS_AES_128_GCM_SHA256    .ECDHE-ECDSA-AES128-GCM-SHA256 ECD
+0a80: HE-RSA-AES128-GCM-SHA256 ECDHE-ECDSA-AES256-GCM-SHA384.ECDHE-RSA
+0ac0: -AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305 ECDHE-RSA-CHACH
+0b00: A20-POLY1305.DHE-RSA-AES128-GCM-SHA256  DHE-RSA-AES256-GCM-SHA38
+0b40: 4  DHE-RSA-CHACHA20-POLY1305 .ECDHE-ECDSA-AES128-SHA256  ECDHE-R
+0b80: SA-AES128-SHA256    ECDHE-ECDSA-AES128-SHA    .ECDHE-RSA-AES128-
+0bc0: SHA       ECDHE-ECDSA-AES256-SHA384  ECDHE-RSA-AES256-SHA384   .
+0c00: ECDHE-ECDSA-AES256-SHA     ECDHE-RSA-AES256-SHA       DHE-RSA-AE
+0c40: S128-SHA256     .DHE-RSA-AES256-SHA256      AES128-GCM-SHA256   
+0c80:        AES256-GCM-SHA384         .AES128-SHA256              AES
+0cc0: 256-SHA256              AES128-SHA                .AES256-SHA.Si
+0d00: gnature Algorithms: id-ml-dsa-65:id-ml-dsa-87:id-ml-dsa-44:ECDSA
+0d40: +SHA256:ECDSA+SHA384:ECDSA+SHA512:ed25519:ed448:ecdsa_brainpoolP
+0d80: 256r1_sha256:ecdsa_brainpoolP384r1_sha384:ecdsa_brainpoolP512r1_
+0dc0: sha512:rsa_pss_pss_sha256:rsa_pss_pss_sha384:rsa_pss_pss_sha512:
+0e00: RSA-PSS+SHA256:RSA-PSS+SHA384:RSA-PSS+SHA512:RSA+SHA256:RSA+SHA3
+0e40: 84:RSA+SHA512:ECDSA+SHA224:RSA+SHA224:DSA+SHA224:DSA+SHA256:DSA+
+0e80: SHA384:DSA+SHA512:UNDEF.Shared Signature Algorithms: id-ml-dsa-6
+0ec0: 5:id-ml-dsa-87:id-ml-dsa-44:ECDSA+SHA256:ECDSA+SHA384:ECDSA+SHA5
+0f00: 12:ed25519:ed448:ecdsa_brainpoolP256r1_sha256:ecdsa_brainpoolP38
+0f40: 4r1_sha384:ecdsa_brainpoolP512r1_sha512:rsa_pss_pss_sha256:rsa_p
+0f80: ss_pss_sha384:rsa_pss_pss_sha512:RSA-PSS+SHA256:RSA-PSS+SHA384:R
+0fc0: SA-PSS+SHA512:RSA+SHA256:RSA+SHA384:RSA+SHA512:ECDSA+SHA224:RSA+
+1000: SHA224.Supported groups: X25519MLKEM768:SecP256r1MLKEM768:<NULL>
+1040: :x25519:secp256r1:x448:secp384r1:secp521r1:<NULL>:ffdhe2048:ffdh
+1080: e3072.Shared groups: X25519MLKEM768:x25519:secp256r1:x448:secp38
+10c0: 4r1:secp521r1:ffdhe2048:ffdhe3072.---.New, TLSv1.3, Cipher is TL
+1100: S_AES_256_GCM_SHA384.SSL-Session:.    Protocol  : TLSv1.3.    Ci
+1140: pher    : TLS_AES_256_GCM_SHA384.    Session-ID: 55D3335F0C1B745
+1180: F78A4726FE6C461579694EBDE385775C4AC0E0F1F94820A2A.    Session-ID
+11c0: -ctx: 01000000.    Resumption PSK: 4C4F221A142983061B89DE557BAF7
+1200: 74C43C107EA3ED0CB5B723A26A34633F0739DBC68FA75B2CD47BEFA58F2362AD
+1240: 6D9.    PSK identity: None.    PSK identity hint: None.    SRP u
+1280: sername: None.    Start Time: 1795868867.    Timeout   : 7200 (s
+12c0: ec).    Verify return code: 0 (ok).    Extended master secret: n
+1300: o.    Max Early Data: 0.---.   0 items in the session cache.   0
+1340:  client connects (SSL_connect()).   0 client renegotiates (SSL_c
+1380: onnect()).   0 client connects that finished.   1 server accepts
+13c0:  (SSL_accept()).   0 server renegotiates (SSL_accept()).   1 ser
+1400: ver accepts that finished.   0 session cache hits.   0 session c
+1440: ache misses.   0 session cache timeouts.   0 callback cache hits
+1480: .   0 cache full overflows (128 allowed).---.no client certifica
+14c0: te available.</pre></BODY></HTML>
+14e3: 
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, decode error (562):
+=> Send SSL data, 2 bytes (0x2)
+0000: .2
+== Info: OpenSSL SSL_read: OpenSSL/3.5.9: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+== Info: closing connection #0

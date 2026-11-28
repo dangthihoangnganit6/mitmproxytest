@@ -1,0 +1,203 @@
+== Info:   Trying 172.30.0.10:8080...
+== Info: CONNECT tunnel: HTTP/1.1 negotiated
+== Info: allocate connect buffer
+== Info: Establish HTTP proxy tunnel to valid.test:443
+=> Send header, 112 bytes (0x70)
+0000: CONNECT valid.test:443 HTTP/1.1
+0021: Host: valid.test:443
+0037: User-Agent: curl/8.14.1
+0050: Proxy-Connection: Keep-Alive
+006e: 
+<= Recv header, 37 bytes (0x25)
+0000: HTTP/1.1 200 Connection established
+<= Recv header, 2 bytes (0x2)
+0000: 
+== Info: CONNECT phase completed
+== Info: CONNECT tunnel established, response 200
+== Info: ALPN: curl offers h2,http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 1565 bytes (0x61d)
+0000: .........x...4..{S-.c...3.s.3.s.o.8.W. ?F~.(B.....e..k.\........
+0040: :..V.Zc.<.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./..................valid.test...............................
+00c0: ......h2.http/1.1.........1.....6.4.............................
+0100: ........................+........-.....3.........l.2.......'....
+0140: Db..[.x..S9...g..,....pav..........T....p.zyx<F..kpZ..qJ..B.....
+0180: ...T.....d.`..x......O8..-:iOF,....k..W...b..9(.x8..[.@...e.H..s
+01c0: ...v.V2`.#....B......c.BO.......8.3.f....U.IKQ.. e......{...]..w
+0200: s...&..
+0209: ./.......<..z......'.$=F..b(.....U...K.......H.1..Q..i....k..4.U
+0249: wg..IsD6..Tbav.O.q:.d...g.Yn.Lw...e.6Z..2.)k.......b\j........6=
+0289: ..5`....>!..`......a...*.PgaP...i..J.KBJ3..s..R8_..J.w...(.Y..E.
+02c9: H..;e..Qe.I..j[....YS..\.%..Pf.E."d...z....r.5*......Z...yq...5.
+0309: ..p...Gh...S..b..F@.....V..e.L.@.O0.].PH..a6.Y..g..q.....8.V..f.
+0349: ,J-.p2l ..Q..... ..Vt.#..+}s..lUl...".........p..rs...]..?..l9..
+0389: .K....'.xDG?z......2..xh.e....k.$......V:Ka7"..(.*.(...2......p)
+03c9: qt....5\x...~.Vu..#.Z.i...;....IbQaa.8{,........5.ah..S}....YX+.
+0409: W5I(iB.ds7D.$zM.............\..A3^.@..~......g.8=..Ep..Y..L0.vn.
+0449: J.....Q..3[B5y|Qas.6..i.)8,.QW...ew.Z32@.8WQ.'.,.3.T....K.D^.y.e
+0489: ...;../..,D.V......#&T.Y....+..2P......AR....\.Z+.....*$C.."..Ff
+04c9: .G'..U.B..<df.J....6.:..CP.r..z.h.c..D....#..N!..E^.{..%...00L..
+0509: .>.*.....&E.....IC.M.p...;g..3..@B...t ......zp.R.{..+.7....Ll..
+0549: Os[,V..[...FM.9.<.u.`.H.|........E....1u..\...l.l,.`.|x:<.x.:.z+
+0589: h.$..{........4.(#..N..%F.23v...S$,o."...y..W..O".W.......7.5...
+05c9: .|....H........Qv>.7Si...,..z7H....P..#... zU.3bS..o.].....|.=.&
+0609: R.'x.".N..=.........
+== Info:  CAfile: /state/mitmproxy-ca-cert.pem
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 1210 bytes (0x4ba)
+0000: ......sKo]....].....K...........+,{... ?F~.(B.....e..k.\........
+0040: :..V.Zc....n.+.....3.d...`..P:.....R.b........}.(re.c....."5.R..
+0080: .2 C..Kw.vC9*..".<5c.........8}...........?..Mt. .>N.T...tb....&
+00c0: $zQ....'3....e..G.........".z.:...*.[.U k.@q..*...%y....3>.K....
+0100: 5f...F.?..p..?.....<...h,/[W.eCFP..z/...Hz....V..m.A.6...A?..T(S
+0140: .....-..\2....jE!..SHRj....(y f...G>..|...D...0.I.....9.........
+0180: .1.....)H....>...R.d.k.f..~M..+`...........s.....3.B...}.$...#.E
+01c0: .)..2.....=.....5v.5..g\..0wg...2].nT.%..~~....+...:.w6....%....
+0200: .........KS....14.].(...iAz+.....x..D6.T....Ea.........@x....0..
+0240: .....$..W.5D.......'.E_.(..*...9g...GY.m.s.iWt*.Z2E...|^.....c..
+0280: ..........=...<....\...4....".h..s....-...aX...P.7s...a..s>+....
+02c0: .....1...yvk..1cg.H.1.... ......W.Q...%...n.......x.7...........
+0300: ...5jD)......2.._iI..L..V.....{$.........Z.R.7.p.A.<1[..i"..DA..
+0340: qE.......q(..*9v....C.....XX-....i.(.kEW..Jb...fjW..&%5_..\....G
+0380: qKbP.i.d..Q@......;..1..a`.#.."...v#...L..............j....f...y
+03c0: .1}x;.g..w....EMt......i....4....U2.7..j..x...4.....gh...+.z...O
+0400: }."[,..ZL.=..CZ.N.T.Spx.....G....+....).HN.p.ae{..Y)...V...7..8G
+0440: ..R..l.,x...-Ef..=v.e.2......n...#2.[.... . _4Vl...Vy.I.......l.
+0480: ...=..wJ.\.Z....}.W..y.B....5.....U..@....\.v....R........
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 6 bytes (0x6)
+0000: ......
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....<
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 811 bytes (0x32b)
+0000: ...'...#...0...0..........kX..UW....a..JyyD"..0...*.H........0(1
+0040: .0...U....mitmproxy1.0...U....mitmproxy0...261126122747Z..270613
+0080: 122747Z0.1.0...U....valid.test0.."0...*.H.............0.........
+00c0: ...\7..+>..n..ZR_4.w..4.......ZN..T.Y@q..O2.........!.?..;..!VM.
+0100: ...x.FR..%GC..,..b.2..Q.$....u....T.z..sn..L....S.rd].>..i;....J
+0140: .ck.j..X..f......pU=F....A..Yw.....v....rI.6....Z.....f-?..Y..GT
+0180: ..l....".J#.Zb...|;.......p.0...m..............R......M..BE.\.Y.
+01c0: .....O0M0...U.%..0...+.......0...U....0...valid.test0...U.#..0..
+0200: ._...{.7.+....%..g.Uh0...*.H...................$;.,....Hm..TjOE.
+0240: -.V.`{._.y..(.V....+.+.du...J..$..CS.)...:.+.T..Bn[.P....,q.3.o.
+0280: ...H........o...4.G.v.M.....$.VR.........,..50u..5....mF7.......
+02c0: @..X..2b....}4..=p.-._.G...aE.,..o^.T..f*.2..VC.~..J.....$p_.4..
+0300: y..5...X....^.w.h.....A9.8>..~..sz;...?....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ....................I.y...7.P.w...Ct.|....}..=....J...km.".L..C.
+0040: ..n#.S..`fZ.+.M.../...%.n....!..xLhg-...{.,...M.|......J(!..Qzw.
+0080: ....q`.$(M....p.&...t...."[...,.]g.......j...b.....VY..=.....j..
+00c0: ...Bv.&y...!M7..............lwP...u..C{/P.p~&....R.........PW.#E
+0100: 3..+..?.
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.g.~...;.)4....9....J;O\...O..o...O.m:k..[...nW.
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0..o..d...........)..P...A.....0[..).....>....r.{
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+== Info: ALPN: server did not agree on a protocol. Uses default.
+== Info: Server certificate:
+== Info:  subject: CN=valid.test
+== Info:  start date: Nov 26 12:27:47 2026 GMT
+== Info:  expire date: Jun 13 12:27:47 2027 GMT
+== Info:  subjectAltName: host "valid.test" matched cert's "valid.test"
+== Info:  issuer: CN=mitmproxy; O=mitmproxy
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: Connected to 172.30.0.10 (172.30.0.10) port 8080
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....[
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 74 bytes (0x4a)
+0000: GET / HTTP/1.1
+0010: Host: valid.test
+0022: User-Agent: curl/8.14.1
+003b: Accept: */*
+0048: 
+== Info: Request completely sent off
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 233 bytes (0xe9)
+0000: ....... DT..............l@8..C.G.....>.+...V<.}k.<....rZ.o.{.].f
+0040: ....%'q.....[<.2.M..:...F[.g.v@r~.Ke.IUE.....g......,...V....Y..
+0080: ..P.g....M?>.\..J-?..K..|..C...u.2..PD.....|.......F.^.....B.x/.
+00c0: .>.Nr....I..^.?..hh... 4..\p.?.....a.....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 233 bytes (0xe9)
+0000: ....... -.._............l@8..C.G.....>.....(.].83.....B.m....uyV
+0040: ..#.....c:'.....41.y.a..KW.2..l..B..W@.....6.....>.....]..~.!..:
+0080: -YmW.~j....E.,H.c..E...s.._....|.>....Lf...x....p/vgE>...0.Mr...
+00c0: 3].2y......&......sapq.....}f...4....FZ..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: HTTP 1.0, assume close after body
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.0 200 OK
+<= Recv header, 39 bytes (0x27)
+0000: Server: SimpleHTTP/0.6 Python/3.13.18
+<= Recv header, 37 bytes (0x25)
+0000: Date: Sat, 28 Nov 2026 12:28:37 GMT
+<= Recv header, 40 bytes (0x28)
+0000: Content-type: text/html; charset=utf-8
+<= Recv header, 21 bytes (0x15)
+0000: Content-Length: 187
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 187 bytes (0xbb)
+0000: <!DOCTYPE HTML>.<html lang="en">.<head>.<meta charset="utf-8">.<
+0040: title>Directory listing for /</title>.</head>.<body>.<h1>Directo
+0080: ry listing for /</h1>.<hr>.<ul>.</ul>.<hr>.</body>.</html>.
+== Info: shutting down connection #0

@@ -1,0 +1,213 @@
+== Info:   Trying 172.30.0.10:8080...
+== Info: CONNECT tunnel: HTTP/1.1 negotiated
+== Info: allocate connect buffer
+== Info: Establish HTTP proxy tunnel to expired.test:443
+=> Send header, 116 bytes (0x74)
+0000: CONNECT expired.test:443 HTTP/1.1
+0023: Host: expired.test:443
+003b: User-Agent: curl/8.14.1
+0054: Proxy-Connection: Keep-Alive
+0072: 
+<= Recv header, 37 bytes (0x25)
+0000: HTTP/1.1 200 Connection established
+<= Recv header, 2 bytes (0x2)
+0000: 
+== Info: CONNECT phase completed
+== Info: CONNECT tunnel established, response 200
+== Info: ALPN: curl offers h2,http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 1567 bytes (0x61f)
+0000: ......r......m.+..,....XC.W.!./)uu.>.. ..>.....A...O&, U...v.,V^
+0040: ...>....<.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./..................expired.test.............................
+00c0: ........h2.http/1.1.........1.....6.4...........................
+0100: ..........................+........-.....3.........L*g.!L(..AN..
+0140: J}...7.~k..a..B..E.m.U.g.4.......5....tiA&\....Y.5.B.0........;e
+0180: .y|{.4.X@.,.h..$..kw..(l6.<=...q..g.D[[..!%"<$@s i..9...%.|a....
+01c0: 8{.Du....U.;...F4..N.I..5~..2>.?.R ,.z.$......$..s..pF.[aW7....z
+0200: .... 2...c1.:.z.....s........P7.!...(.j..<`.K..S.v1?..C^.::P\r@.
+0240: ..2.....X..a.........`.Cw.o.Hv.p{.....tcf6........Rl..UY1.[.:...
+0280: .;....d..1.'<%.......XjU!...qy..$.|...)K...s.dtV..0.=.elN..*....
+02c0: ....lBSu.cs..3..V.........KB...+.(..0wQ.#..EFx........+.... @..{
+0300: .|....^"-,....@.<|..,..+c+.:..9.i.Yq..\.u.2..=....vGe.3.4.z.....
+0340: ..^P....A......7M.gJ.&*...+..Q.Y.@`3.7..X.K...v.`.h..~..VQ-.....
+0380: \.....1!.......q..A.{1.@}..u.....JX.r~.J..O....B.....:..4E5!..c.
+03c0: U.e.C..\....!..O....L.......<..`....*Ji..G&.V..........6.x..Zx..
+0400: ......1k%f{...s.fF.....#...k&.z..G...y+.2V.p...a.._Q.-dn7....Q..
+0440: ...nYH3...;......y7...^..RJ..qO.{...0..z.U..T|1\.......^.0...."g
+0480: ..{..C..D...lh.. ...C.._.._a..maG.............:..{5.9;..{Cc..."/
+04c0: :.....2C.........2fH-..fwv..T..=...w..}I........<B.C}.u......l$.
+0500: ?ow...&M.U9....ia....k.Ysw|0q.4.V.....[q.4.....c....K q. ....../
+0540: !.a....3.w.QS..V:h..r ...S26\r.).C|w#;......(....\o.75...Pb.....
+0580: .^..U>uk2..........u....*..2Tj.V..^.....z.P@|W9ox5T/..6....w...\
+05c0: 2...H....h.,..iSg`.Q?......O..Ei5......a........!.... .....#.mLU
+0600: .8#.......g.....w=C............
+== Info:  CAfile: /state/mitmproxy-ca-cert.pem
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 1210 bytes (0x4ba)
+0000: ........C.-..Yv-A[R(......i$5.R.R...._ ..>.....A...O&, U...v.,V^
+0040: ...>.......n.+.....3.d...`.U..[Qy@.."..Q#.X...S..'.7XqrP%.m.4m>.
+0080: .=..g?.f...:L.l.LQ..f.y...M.......ph...V?....k.n`..`..xM...t...b
+00c0: ...........M.h...;qr.Iq".<[.~..I+...m#<.+..|_`.+...=.s.Vl....Hdr
+0100: .....g....%I..lO.........B....l..2...]C.._.u...dy=......G.5.wPF(
+0140: ..P.....[...?`.f^u(..i...oa..&..R.%X.IZE..L.....n.z.............
+0180: ..q.....'...............:.....d'5Y.%5R....R8.?p.B..@...".g......
+01c0: h]......A."..n.e...r.>.C.ki...Mbj.%.)<>.2:..7.......q...Y....1..
+0200: w...C...`..w.;w.`H...d>.e....<L.`.....c...K7 .{.4.']..m......(..
+0240: ..B@....z...K.a.,a.Ua.0.B....>z.......Y.+...h]P...ec...A.r7W....
+0280: .$...+..$...p...{.)..r.;....G......+C`.....6{....G..L..i@'..8.Y.
+02c0: .J~.Ro....`;...J..0......z...^x.t..~/...If..:..X1..R&.v..L...!D.
+0300: ..*.|.....xz.`.9`..M.2...a..>(.....=z`..H...X...j.........9kBu.5
+0340: "w....%W...jv5.%..sq..`.......@.<....o^.w.?fG.!.xJ.~b.{9K.r3....
+0380: .X...._.v!..{.i.^...7...a;.....1.n...(..i.^~...9>F.q....-......k
+03c0: ......P.....$....7...]+.z5)......|VQ..Co.IQ....d.}v"...x..E.~sv.
+0400: U...3nE.....|1p..m...nn.....ZI=.x..o....+.."x...r........#.>u...
+0440: ..F.R...F.I...?..p....-(g..(.}..~....+E..$.$#.._..........w.....
+0480: .p..J.(#c..6._O.g;L.....Y....("@9.p<.;..86.<p.gU.....C.$#.
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .... 
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 15 bytes (0xf)
+0000: .............h2
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....@
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 815 bytes (0x32f)
+0000: ...+...'.."0...0.........._|...(^Q.....H...B.T0...*.H........0(1
+0040: .0...U....mitmproxy1.0...U....mitmproxy0...261126122755Z..270613
+0080: 122755Z0.1.0...U....expired.test0.."0...*.H.............0.......
+00c0: .....\7..+>..n..ZR_4.w..4.......ZN..T.Y@q..O2.........!.?..;..!V
+0100: M....x.FR..%GC..,..b.2..Q.$....u....T.z..sn..L....S.rd].>..i;...
+0140: .J.ck.j..X..f......pU=F....A..Yw.....v....rI.6....Z.....f-?..Y..
+0180: GT..l....".J#.Zb...|;.......p.0...m..............R......M..BE.\.
+01c0: Y......Q0O0...U.%..0...+.......0...U....0...expired.test0...U.#.
+0200: .0..._...{.7.+....%..g.Uh0...*.H.................u..tv..+>..QL3.
+0240: ?.c..\.."..r..z.[..S.0Ez.T..K.......4u'?.}..1.%...<...dR.`......
+0280:  D.t...Qhoqw;....0#$.Y.w1t..dQH.w...K.N..U..8I..'g?.p.I...\Z.D..
+02c0: .U..n30&:...<..0...c....R.O.....^|.m._..[UX.s.g}r..Z0..9.Gc...b.
+0300: ..:...W...0.%B...'}@....&Ku8 0...RD.........w..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........._..k7...}.H~.z....._q./.c=\5.w(4.j..........f.2*......[
+0040: ).QrjQ.(.B7.t..2...j.)$.O.D/p...vP.0......r};.)_{..`.6%.lW......
+0080: .. .......|Z...x..........c"%CU{.....I....s.O...1..4.B._....?:..
+00c0: .~M....D..N.J....#G.....S'v.#.,/.......F.n..\.....qHS.F....N.A..
+0100: ....0.@.
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.:...u.......b....9......#..Q.2%!..../..b..#.Y.8
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0....&...2.q.'....7.bA.R.[.V..I.DR|.c.......Ri3..
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+== Info: ALPN: server accepted h2
+== Info: Server certificate:
+== Info:  subject: CN=expired.test
+== Info:  start date: Nov 26 12:27:55 2026 GMT
+== Info:  expire date: Jun 13 12:27:55 2027 GMT
+== Info:  subjectAltName: host "expired.test" matched cert's "expired.test"
+== Info:  issuer: CN=mitmproxy; O=mitmproxy
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: Connected to 172.30.0.10 (172.30.0.10) port 8080
+== Info: using HTTP/2
+== Info: [HTTP/2] [1] OPENED stream for https://expired.test/
+== Info: [HTTP/2] [1] [:method: GET]
+== Info: [HTTP/2] [1] [:scheme: https]
+== Info: [HTTP/2] [1] [:authority: expired.test]
+== Info: [HTTP/2] [1] [:path: /]
+== Info: [HTTP/2] [1] [user-agent: curl/8.14.1]
+== Info: [HTTP/2] [1] [accept: */*]
+=> Send SSL data, 5 bytes (0x5)
+0000: ....w
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 74 bytes (0x4a)
+0000: GET / HTTP/2
+000e: Host: expired.test
+0022: User-Agent: curl/8.14.1
+003b: Accept: */*
+0048: 
+== Info: Request completely sent off
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 233 bytes (0xe9)
+0000: ....... O=.c............l@8..C.G.....>.c...).={.;r.`.>j.....~..#
+0040: ..#......x.;uy."D.>...K.....#.Os...xM};.......k..j. ...2.......-
+0080: ..*.K\...............'.._~.05..M}q....t(....l..>K=..0O.L.M...8..
+00c0: ......-B.........?C...!t..$.y~@S....6K...
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 233 bytes (0xe9)
+0000: ....... ...1............l@8..C.G.....>.h......V1<..]f@. C$y.=3..
+0040: O|%..Um.a...Cy.3,.b.:..0eE....'...*.C.........0...xI.A.J/..$..g.
+0080: .=3.pa>NW5.F..o.K....@....nP.}{`.<w^LD...j..rA..S).K...HN..q..VK
+00c0: ?4....l..1.=.M.b..)|........3..8.P0.P.5..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....Q
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 13 bytes (0xd)
+0000: HTTP/2 502 
+<= Recv header, 30 bytes (0x1e)
+0000: server: mitmproxy 13.0.0.dev
+<= Recv header, 25 bytes (0x19)
+0000: content-type: text/html
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 170 bytes (0xaa)
+0000: <html>.<head>.    <title>502 Bad Gateway</title>.</head>.<body>.
+0040:     <h1>502 Bad Gateway</h1>.    <p>Certificate verify failed: c
+0080: ertificate has expired</p>.</body>.</html>
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 0 bytes (0x0)
+== Info: Connection #0 to host 172.30.0.10 left intact
